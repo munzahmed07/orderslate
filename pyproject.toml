@@ -14,3 +14,7 @@ dev = ["pytest>=9.2", "ruff>=0.17"]
 
 [tool.setuptools.packages.find]
 include = ["orderslate*", "api*", "baseline*", "evals*", "scripts*"]
+
+# Public demo on Vercel (docs/live-demo.md). Everything else ignores this table.
+[tool.vercel]
+entrypoint = "api.demo:app"

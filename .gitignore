@@ -7,3 +7,4 @@ __pycache__/
 data/*.db
 data/traces/
 evals/reports/*/traces/
+.vercel/
