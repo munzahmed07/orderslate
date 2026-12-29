@@ -14,6 +14,7 @@ Run: uvicorn api.demo:app --port 8300      Hosting and limits: docs/live-demo.md
 from __future__ import annotations
 
 import os
+import re
 import secrets
 from datetime import date
 from pathlib import Path
@@ -25,11 +26,15 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
 from api.main import next_weekday, to_portalpilot_csv
+from orderslate.catalog import DATA, load_catalog
 from orderslate.graph import apply_answer
 from orderslate.llm import LLMClient
-from orderslate.models import OrderDraft, OrderLine
-from orderslate.pipeline import HistoryProvider, OrderSlate, build_search
+from orderslate.models import Clarification, OrderDraft, OrderLine
+from orderslate.pipeline import HistoryProvider, OrderSlate
 from orderslate.public_llm import CircuitBreaker, GuardedLLM, ModelUnavailable, Window
+from orderslate.retrieval.embed import HashingEmbedder
+from orderslate.retrieval.index import InMemoryIndex
+from orderslate.retrieval.search import CatalogSearch
 from orderslate.trace import Tracer
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
@@ -69,15 +74,20 @@ class FinishIn(BaseModel):
     keep_large: bool = True
 
 
-def create_demo(model: LLMClient | None = None, daily_calls: int | None = None, ai_per_visitor: int = 10,
+def create_demo(models: list[LLMClient] | None = None, daily_calls: int | None = None, ai_per_visitor: int = 10,
                 requests_per_visitor: int = 60) -> FastAPI:
-    search = build_search(embedder_kind="hashing", dsn="")
+    # A bigger shop than data/catalog.csv, which stays as it is because the evaluation is measured on it.
+    products, embedder = load_catalog(str(DATA / "demo_catalog.csv")), HashingEmbedder()
+    search = CatalogSearch(products, embedder, InMemoryIndex(products, embedder))
     items = search.items
     rules = LLMClient("offline", tracer=SilentTracer())
-    if model is None and os.getenv("GEMINI_API_KEY") and os.getenv("OS_LLM_PROVIDER") != "offline":
-        model = LLMClient("gemini", os.getenv("OS_LLM_MODEL", "gemini-3.5-flash-lite"), timeout_s=10,
-                          max_retries=0, tracer=SilentTracer(), pace=False)
-    # A free key allows 500 calls a day; a typical order uses 2 to 4.
+    if models is None and os.getenv("GEMINI_API_KEY") and os.getenv("OS_LLM_PROVIDER") != "offline":
+        names = [os.getenv("OS_LLM_MODEL", "gemini-3.5-flash-lite"),
+                 os.getenv("DEMO_BACKUP_MODEL", "gemini-3.1-flash-lite")]
+        models = [LLMClient("gemini", n, timeout_s=10, max_retries=0, tracer=SilentTracer(), pace=False)
+                  for n in dict.fromkeys(names) if n]
+    models = models or []
+    # A free key allows about 500 calls a day per model; a typical order uses 2 to 4.
     calls = Window(daily_calls or int(os.getenv("DEMO_DAILY_CALLS", "400")), 86_400)
     ai_visits, visits = Window(ai_per_visitor, 600), Window(requests_per_visitor, 600)
     breaker = CircuitBreaker()
@@ -93,7 +103,7 @@ def create_demo(model: LLMClient | None = None, daily_calls: int | None = None, 
 
     def why_rules(request: Request) -> str | None:
         """None if this message may use the model, otherwise the reason it can't."""
-        if model is None:
+        if not models:
             return "The AI model is switched off on this copy of the demo."
         country = request.headers.get("x-vercel-ip-country", "").upper()
         if country in FREE_KEY_EXCLUDED or (not country and os.getenv("VERCEL")):
@@ -113,6 +123,14 @@ def create_demo(model: LLMClient | None = None, daily_calls: int | None = None, 
                 return {"qty": int(n), "unit": "case" if m.get("count_unit") == "case" else "unit"}
         return {"qty": 1, "unit": "case"}
 
+    def worth_offering(c: Clarification) -> list[str]:
+        """For a product the shop doesn't stock, the nearest search hits can be silly (dog food -> milk),
+        so offer only those that share a word with what was asked for."""
+        words = {w for w in re.findall(r"[a-z]+", c.mention.lower()) if len(w) > 3}
+        return [s for s in c.options if s in items and (
+            c.reason != "product not found in catalogue"
+            or words & set(re.findall(r"[a-z]+", " ".join(items[s].search_texts()))))]
+
     def run(text: str, llm: GuardedLLM) -> OrderDraft:
         return OrderSlate(search, llm, HistoryProvider(), SilentTracer()).process(CUSTOMER, text)
 
@@ -128,7 +146,7 @@ def create_demo(model: LLMClient | None = None, daily_calls: int | None = None, 
     def page(request: Request):
         nonce = secrets.token_urlsafe(16)
         resp = TEMPLATES.TemplateResponse(request, "demo.html", {
-            "nonce": nonce, "ai": model is not None, "catalogue": list(items.values())})
+            "nonce": nonce, "ai": bool(models), "catalogue": list(items.values())})
         resp.headers["Content-Security-Policy"] = (
             f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; connect-src 'self'; "
             "img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
@@ -141,21 +159,21 @@ def create_demo(model: LLMClient | None = None, daily_calls: int | None = None, 
             raise HTTPException(422, "Type an order first.")
         note = why_rules(request)
         engine = "rules"
-        llm = GuardedLLM(rules)
+        llm = GuardedLLM([rules])
         if note is None:
-            llm = GuardedLLM(model, calls, breaker)
+            llm = GuardedLLM(models, calls, breaker)
             try:
                 draft = run(body.text, llm)
                 engine = "gemini"
             except ModelUnavailable:
-                note, llm = "The AI model is busy or has reached its daily limit.", GuardedLLM(rules)
+                note, llm = "The AI model is busy or has reached its daily limit.", GuardedLLM([rules])
         if engine == "rules":
             draft = run(body.text, llm)
         return {
-            "engine": engine, "model": model.model if engine == "gemini" else None, "note": note,
+            "engine": engine, "model": " and ".join(llm.used) if engine == "gemini" else None, "note": note,
             "lines": [ln.model_dump() for ln in draft.lines],
             "questions": [{"mention": c.mention, "reason": c.reason, **asked_for(c.mention, llm),
-                           "options": [{"sku": s, "name": items[s].name} for s in c.options if s in items]}
+                           "options": [{"sku": s, "name": items[s].name} for s in worth_offering(c)]}
                           for c in draft.clarifications],
             "confirm_qty": [{"sku": s, "name": items[s].name} for s in draft.confirm_qty],
             "ignored_instructions": draft.ignored_instructions,
