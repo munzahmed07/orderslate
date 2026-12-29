@@ -1,0 +1,50 @@
+sku,name,brand,category,pack_qty,pack_unit,case_size,price_inr,aliases
+PRLG-100,Parle-G Glucose Biscuit 100g,Parle,biscuits,100,g,48,10,parle g|parleg|parle-g|parle ji|glucose biscuit|chhota parle g
+PRLG-250,Parle-G Glucose Biscuit 250g,Parle,biscuits,250,g,24,25,parle g|parleg|parle-g|parle ji|glucose biscuit
+PRLG-800,Parle-G Glucose Biscuit 800g Family Pack,Parle,biscuits,800,g,12,80,parle g|parleg|parle-g|bada parle g|parle g family pack
+GDDY-100,Britannia Good Day Cashew 100g,Britannia,biscuits,100,g,48,30,good day|goodday|gud day|good day kaju
+MARIE-250,Britannia Marie Gold 250g,Britannia,biscuits,250,g,24,40,marie|marie gold|mari gold
+HIDE-100,Parle Hide & Seek 100g,Parle,biscuits,100,g,48,30,hide and seek|hide n seek|hide & seek
+KURK-90,Kurkure Masala Munch 90g,PepsiCo,snacks,90,g,30,20,kurkure|kurkure masala
+LAYS-52,Lay's Classic Salted 52g,PepsiCo,snacks,52,g,40,20,lays|lays yellow|lays salted|lays classic
+LAYSMM-52,Lay's India's Magic Masala 52g,PepsiCo,snacks,52,g,40,20,lays blue|lays magic masala|magic masala chips
+BHUJ-400,Haldiram's Aloo Bhujia 400g,Haldiram's,snacks,400,g,20,100,bhujia|aloo bhujia|haldiram bhujia|haldiram
+MAGGI-70,Maggi 2-Minute Masala Noodles 70g,Nestle,noodles,70,g,96,14,maggi|maggie|megi|maggi masala
+MAGGI-280,Maggi Masala Noodles 280g (4-pack),Nestle,noodles,280,g,24,56,maggi 4 pack|maggi family pack|maggi bada
+YIPPEE-70,Sunfeast YiPPee Magic Masala Noodles 70g,ITC,noodles,70,g,96,15,yippee|yipee|yippie
+TSALT-1,Tata Salt 1kg,Tata,staples,1000,g,25,28,tata salt|tata namak|namak|salt
+TSALTL-1,Tata Salt Lite 1kg,Tata,staples,1000,g,20,45,tata salt lite|salt lite|low sodium salt
+TOOR-1,Tata Sampann Toor Dal 1kg,Tata,staples,1000,g,10,180,toor dal|tur dal|tuvar dal|arhar dal|arhar
+TOOR-500,Tata Sampann Toor Dal 500g,Tata,staples,500,g,20,95,toor dal|tur dal|tuvar dal|arhar dal|arhar
+MOONG-1,Tata Sampann Moong Dal 1kg,Tata,staples,1000,g,10,170,moong dal|mung dal|moong
+CHANA-1,Tata Sampann Chana Dal 1kg,Tata,staples,1000,g,10,120,chana dal|chane ki dal|chana
+RAJMA-1,Tata Sampann Rajma 1kg,Tata,staples,1000,g,10,190,rajma|kidney beans
+ATTA-5,Aashirvaad Whole Wheat Atta 5kg,ITC,staples,5000,g,4,270,aashirvaad atta|ashirvad atta|aashirwad|atta|gehu ka atta
+ATTA-10,Aashirvaad Whole Wheat Atta 10kg,ITC,staples,10000,g,2,520,aashirvaad atta|ashirvad atta|aashirwad|atta|gehu ka atta
+RICESM-25,Sona Masoori Rice 25kg Bag,Local,staples,25000,g,1,1500,sona masoori|sona masuri|sona rice|sona masoori chawal
+BASMATI-1,India Gate Basmati Rice Classic 1kg,KRBL,staples,1000,g,20,210,basmati|india gate|basmati chawal|india gate basmati
+SUGAR-1,Sugar 1kg Packet,Local,staples,1000,g,30,48,sugar|cheeni|chini|shakkar
+SUGAR-5,Sugar 5kg Packet,Local,staples,5000,g,5,235,sugar|cheeni|chini|shakkar
+FORT-1,Fortune Sunflower Oil 1L Pouch,Adani Wilmar,oil,1000,ml,12,150,fortune oil|fortune|fortune sunflower|sunflower oil|refined oil
+FORT-5,Fortune Sunflower Oil 5L Jar,Adani Wilmar,oil,5000,ml,4,720,fortune oil|fortune|fortune sunflower|sunflower oil|fortune jar
+DHARA-1,Dhara Kachi Ghani Mustard Oil 1L,Mother Dairy,oil,1000,ml,12,175,dhara|mustard oil|sarson tel|sarson ka tel|kachi ghani
+GHEE-1,Amul Pure Ghee 1L Tin,Amul,dairy,1000,ml,12,620,amul ghee|ghee|desi ghee
+BUTTER-100,Amul Butter 100g,Amul,dairy,100,g,50,58,amul butter|butter|makhan|makkhan
+TEARL-250,Brooke Bond Red Label Tea 250g,HUL,beverages,250,g,40,140,red label|redlabel|red label chai|brooke bond
+TEATAJ-250,Taj Mahal Tea 250g,HUL,beverages,250,g,40,190,taj mahal|taj tea|taj mahal chai
+TEATT-500,Tata Tea Premium 500g,Tata,beverages,500,g,24,260,tata tea|tata chai|tata tea premium
+BRU-50,Bru Instant Coffee 50g,HUL,beverages,50,g,48,110,bru|bru coffee|bru instant
+COKE-750,Coca-Cola 750ml,Coca-Cola,beverages,750,ml,24,40,coke|coca cola|cocacola
+THUMS-750,Thums Up 750ml,Coca-Cola,beverages,750,ml,24,40,thums up|thumbs up|thumsup|thums
+FROOTI-200,Frooti Mango Drink 200ml,Parle Agro,beverages,200,ml,40,15,frooti|fruity|mango drink
+SURF-1,Surf Excel Easy Wash 1kg,HUL,home care,1000,g,20,140,surf|surf excel|surf easy wash
+SURFM-1,Surf Excel Matic Top Load 1kg,HUL,home care,1000,g,12,250,surf matic|surf excel matic|matic
+VIMBAR-200,Vim Dishwash Bar 200g,HUL,home care,200,g,72,20,vim|vim bar|vim sabun
+VIMGEL-500,Vim Dishwash Gel 500ml,HUL,home care,500,ml,24,115,vim gel|vim liquid
+HARPIC-500,Harpic Toilet Cleaner 500ml,Reckitt,home care,500,ml,24,105,harpic
+LIFEB-100,Lifebuoy Total Soap 100g,HUL,personal care,100,g,72,30,lifebuoy|lifeboy|lifebuoy sabun|laal sabun
+LUX-100,Lux Soap 100g,HUL,personal care,100,g,72,35,lux|lux sabun
+DETTOL-125,Dettol Original Soap 125g,Reckitt,personal care,125,g,48,55,dettol|dettol sabun|dettol soap
+COLG-200,Colgate Strong Teeth Toothpaste 200g,Colgate,personal care,200,g,36,110,colgate|colget|colgate paste
+PEPS-150,Pepsodent Germicheck Toothpaste 150g,HUL,personal care,150,g,48,95,pepsodent|pepsodant
+CLINIC-175,Clinic Plus Shampoo 175ml,HUL,personal care,175,ml,48,120,clinic plus|clinic plus shampoo|shampoo

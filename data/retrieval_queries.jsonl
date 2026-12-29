@@ -1,0 +1,50 @@
+{"q": "parle g", "gold": ["PRLG-100", "PRLG-250", "PRLG-800"]}
+{"q": "parlay g biscuit", "gold": ["PRLG-100", "PRLG-250", "PRLG-800"]}
+{"q": "good day biskut", "gold": ["GDDY-100"]}
+{"q": "marie biscuit", "gold": ["MARIE-250"]}
+{"q": "hide seek", "gold": ["HIDE-100"]}
+{"q": "kurkure masala munch", "gold": ["KURK-90"]}
+{"q": "lays chips salted", "gold": ["LAYS-52"]}
+{"q": "lays majic masala", "gold": ["LAYSMM-52"]}
+{"q": "haldiram aloo bhujiya", "gold": ["BHUJ-400"]}
+{"q": "magi noodles", "gold": ["MAGGI-70"]}
+{"q": "maggi 4 pack", "gold": ["MAGGI-280"]}
+{"q": "yipee noodles", "gold": ["YIPPEE-70"]}
+{"q": "tata namak", "gold": ["TSALT-1"]}
+{"q": "tata salt lite", "gold": ["TSALTL-1"]}
+{"q": "toor daal", "gold": ["TOOR-1", "TOOR-500"]}
+{"q": "arhar", "gold": ["TOOR-1", "TOOR-500"]}
+{"q": "moong daal", "gold": ["MOONG-1"]}
+{"q": "chana daal", "gold": ["CHANA-1"]}
+{"q": "rajmah", "gold": ["RAJMA-1"]}
+{"q": "ashirwad atta", "gold": ["ATTA-5", "ATTA-10"]}
+{"q": "gehun atta", "gold": ["ATTA-5", "ATTA-10"]}
+{"q": "sona masuri rice", "gold": ["RICESM-25"]}
+{"q": "india gate rice", "gold": ["BASMATI-1"]}
+{"q": "basmathi", "gold": ["BASMATI-1"]}
+{"q": "chinni", "gold": ["SUGAR-1", "SUGAR-5"]}
+{"q": "fortune refined", "gold": ["FORT-1", "FORT-5"]}
+{"q": "sunflower tel", "gold": ["FORT-1", "FORT-5"]}
+{"q": "sarso ka tel", "gold": ["DHARA-1"]}
+{"q": "dhara mustard", "gold": ["DHARA-1"]}
+{"q": "amul ghee tin", "gold": ["GHEE-1"]}
+{"q": "amul makkhan", "gold": ["BUTTER-100"]}
+{"q": "red lable tea", "gold": ["TEARL-250"]}
+{"q": "taj mahal chai patti", "gold": ["TEATAJ-250"]}
+{"q": "tata tea premium", "gold": ["TEATT-500"]}
+{"q": "bru instant coffee", "gold": ["BRU-50"]}
+{"q": "coca-cola", "gold": ["COKE-750"]}
+{"q": "thumbsup", "gold": ["THUMS-750"]}
+{"q": "frooty", "gold": ["FROOTI-200"]}
+{"q": "surf excel easy wash", "gold": ["SURF-1"]}
+{"q": "surf excel matic top load", "gold": ["SURFM-1"]}
+{"q": "vim bar", "gold": ["VIMBAR-200"]}
+{"q": "vim dishwash liquid", "gold": ["VIMGEL-500"]}
+{"q": "harpick", "gold": ["HARPIC-500"]}
+{"q": "lifebouy soap", "gold": ["LIFEB-100"]}
+{"q": "lux sabun", "gold": ["LUX-100"]}
+{"q": "detol", "gold": ["DETTOL-125"]}
+{"q": "colgate toothpaste", "gold": ["COLG-200"]}
+{"q": "pepsodent paste", "gold": ["PEPS-150"]}
+{"q": "clinic plus", "gold": ["CLINIC-175"]}
+{"q": "shampu", "gold": ["CLINIC-175"]}

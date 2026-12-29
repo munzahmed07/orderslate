@@ -1,0 +1,19 @@
+{
+  "K006": [
+    {
+      "sku": "LIFEB-100",
+      "qty": 2,
+      "unit": "case"
+    },
+    {
+      "sku": "LUX-100",
+      "qty": 1,
+      "unit": "case"
+    },
+    {
+      "sku": "DETTOL-125",
+      "qty": 24,
+      "unit": "unit"
+    }
+  ]
+}
