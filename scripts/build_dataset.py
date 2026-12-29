@@ -133,8 +133,8 @@ HISTORY = {"K006": [{"sku": "LIFEB-100", "qty": 2, "unit": C}, {"sku": "LUX-100"
 
 if __name__ == "__main__":
     out = Path(__file__).resolve().parents[1] / "data"
-    with (out / "messages.jsonl").open("w") as f:
+    with (out / "messages.jsonl").open("w", encoding="utf-8") as f:
         for row in DEV + TEST + ADVERSARIAL:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
-    (out / "history.json").write_text(json.dumps(HISTORY, indent=2))
+    (out / "history.json").write_text(json.dumps(HISTORY, indent=2), encoding="utf-8")
     print(f"{len(DEV)} dev, {len(TEST)} test, {len(ADVERSARIAL)} adversarial")

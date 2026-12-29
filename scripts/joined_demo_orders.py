@@ -41,7 +41,7 @@ def main() -> None:
         csv = c.get(f"/orders/{r['order_id']}/portalpilot.csv", params={"delivery_date": args.delivery_date}).text
         lines = csv.strip().splitlines()
         rows += lines[1:] if rows else lines
-    with open(args.out, "w") as f:
+    with open(args.out, "w", encoding="utf-8") as f:
         f.write("\n".join(rows) + "\n")
     print(f"wrote {len(rows) - 1} rows to {args.out}")
 
