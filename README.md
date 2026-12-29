@@ -6,6 +6,12 @@ Small distributors in India take most orders over WhatsApp. Someone retypes each
 
 > **Status:** portfolio project with synthetic data (49 SKUs, 90 labelled messages). Numbers below come from the `offline` provider, a rule-based stand-in for the LLM. See [EVALUATION.md](EVALUATION.md) for what they do and do not show.
 
+## Demo
+
+![OrderSlate turning a Hindi-English message into an order, asking about an unclear one and ignoring an injected instruction](docs/demo/orderslate-demo.gif)
+
+[Watch the full-quality video (45 seconds)](docs/demo/orderslate-demo.mp4). This is the real app running. The WhatsApp inbox is simulated, the data is synthetic, and the `offline` rule-based stand-in reads the messages in place of an LLM.
+
 ## Example
 
 | Message | OrderSlate | Fuzzy-match baseline |
