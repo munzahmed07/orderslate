@@ -8,6 +8,8 @@ Small distributors in India take most orders over WhatsApp. Someone retypes each
 
 ## Demo
 
+**[Try it live](https://orderslate.vercel.app)**: type an order and see it matched, or get a question. The live page has sample data only and says whether Gemini or the built-in rules read each message. [How it is hosted and protected](docs/live-demo.md).
+
 ![OrderSlate turning a Hindi-English message into an order, asking about an unclear one and ignoring an injected instruction](docs/demo/orderslate-demo.gif)
 
 [Watch the full-quality video (45 seconds)](docs/demo/orderslate-demo.mp4). This is the real app running. The WhatsApp inbox is simulated, the data is synthetic, and the `offline` rule-based stand-in reads the messages in place of an LLM.

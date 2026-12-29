@@ -1,5 +1,7 @@
 # Live demo
 
+Live at https://orderslate.vercel.app
+
 `api/demo.py` is a public, single-page version of OrderSlate. It uses the same extraction, search, resolving and answer handling as the main app, and stores nothing. The main app's chat page is a shared inbox with no login, so it should not be put on the public internet.
 
 Run it locally: `uvicorn api.demo:app --port 8300`
