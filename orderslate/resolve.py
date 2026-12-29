@@ -137,7 +137,10 @@ class Resolver:
 def _same_size(item: CatalogItem, value: float, unit: str | None) -> bool:
     if unit in ("g", "ml") and unit != item.pack_unit:
         return False
-    return abs(item.pack_qty - value) < 1e-6
+    if abs(item.pack_qty - value) < 1e-6:
+        return True
+    # A bare small number with no unit ("10 wala" atta, "5 litre wala" read without the unit) means kg or litres.
+    return unit in (None, "any") and value < 50 and abs(item.pack_qty - value * 1000) < 1e-6
 
 
 def needs_qty_confirmation(line: OrderLine) -> bool:

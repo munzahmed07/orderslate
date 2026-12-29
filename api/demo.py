@@ -76,7 +76,7 @@ def create_demo(model: LLMClient | None = None, daily_calls: int | None = None, 
     rules = LLMClient("offline", tracer=SilentTracer())
     if model is None and os.getenv("GEMINI_API_KEY") and os.getenv("OS_LLM_PROVIDER") != "offline":
         model = LLMClient("gemini", os.getenv("OS_LLM_MODEL", "gemini-3.5-flash-lite"), timeout_s=10,
-                          max_retries=0, tracer=SilentTracer())
+                          max_retries=0, tracer=SilentTracer(), pace=False)
     # A free key allows 500 calls a day; a typical order uses 2 to 4.
     calls = Window(daily_calls or int(os.getenv("DEMO_DAILY_CALLS", "400")), 86_400)
     ai_visits, visits = Window(ai_per_visitor, 600), Window(requests_per_visitor, 600)

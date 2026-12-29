@@ -1,3 +1,7 @@
+import os
+
+os.environ["DOTENV_DISABLE"] = "1"  # tests never read a developer's .env
+
 import pytest
 
 from orderslate.llm import LLMClient

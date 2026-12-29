@@ -27,6 +27,7 @@ class FakeModels:
 
 def client(monkeypatch, replies):
     monkeypatch.setenv("GEMINI_API_KEY", "placeholder")
+    monkeypatch.setenv("GEMINI_RPM", "100000")
     c = LLMClient("gemini", "gemini-3.5-flash-lite")
     c._sdk = SimpleNamespace(models=FakeModels(replies))
     return c
@@ -52,6 +53,15 @@ def test_thinking_level_refused_falls_back(monkeypatch):
     c = client(monkeypatch, [RuntimeError("thinking_level MINIMAL is not supported"), '{"index": 2}'])
     assert c.structured("t", "s", "p", Pick, hints={}).value.index == 2
     assert c._sdk.models.configs[1].thinking_config is None and c._thinking_ok is False
+
+
+def test_unpaced_client_fails_fast_on_rate_limit(monkeypatch):
+    monkeypatch.setattr("orderslate.llm.time.sleep", lambda s: pytest.fail("slept"))
+    c = client(monkeypatch, [RuntimeError("429 RESOURCE_EXHAUSTED")])
+    c.pace, c.max_retries = False, 0
+    with pytest.raises(LLMError):
+        c.structured("t", "s", "p", Pick, hints={})
+    assert len(c._sdk.models.configs) == 1
 
 
 def test_api_errors_become_llm_errors(monkeypatch):

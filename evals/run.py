@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def load(path: Path) -> list[dict]:
-    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 # ---------------- retrieval ----------------
@@ -129,7 +129,7 @@ def main() -> None:
             r["latency_ms"] = int((time.perf_counter() - t0) * 1000)
             r["system"] = name
             rows.append(r)
-    with (out_dir / "results.jsonl").open("w") as f:
+    with (out_dir / "results.jsonl").open("w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
@@ -137,7 +137,7 @@ def main() -> None:
             for s in systems}
     meta = {"run_at": stamp, "provider": provider, "embedder": search.embedder.name,
             "index": type(search.index).__name__, "splits": args.splits}
-    (out_dir / "summary.json").write_text(json.dumps({"meta": meta, "retrieval": retrieval, "e2e": summ}, indent=2))
+    (out_dir / "summary.json").write_text(json.dumps({"meta": meta, "retrieval": retrieval, "e2e": summ}, indent=2), encoding="utf-8")
 
     L = ["# OrderSlate evaluation report", "",
          f"- Run at: {stamp} (UTC)",
@@ -175,7 +175,7 @@ def main() -> None:
         if r["system"] == "orderslate" and not r["exact"]:
             L.append(f"| {r['id']} | {r['text'][:50]} | {r['exp']} | {r['got']} | {'; '.join(r['questions'])[:80]} |")
     text = "\n".join(L) + "\n"
-    (out_dir / "report.md").write_text(text)
+    (out_dir / "report.md").write_text(text, encoding="utf-8")
     print(text)
     print(f"wrote {out_dir}")
 
