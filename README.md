@@ -38,25 +38,32 @@ With the real model every miss was a question that the labels say was not needed
 
 ## How it works
 
+```mermaid
+flowchart TD
+  M["Shop message<br/>bhaiya 2 peti parle g 100 wala"] --> E["Extract items, counts and sizes<br/>LLM or offline rules"]
+  E --> S["Search the catalogue<br/>fuzzy + vector, merged by rank"]
+  K[("Product catalogue")] --> S
+  S --> P["Pick plausible products<br/>LLM or offline rules, from the search results only"]
+  P --> R["Code checks pack size and does<br/>the pack, case and dozen maths"]
+  R --> Q{{"One product left,<br/>and a normal quantity?"}}
+  Q -- yes --> O["Confirmed order"]
+  Q -- no --> A["Ask the shop owner"]
+  A -- answer --> O
+  O --> C["CSV for PortalPilot"]
 ```
-message ─▶ extract (LLM or offline parser) ─▶ mentions: item text, count, case/unit/dozen, size, total
-                                                     │
-            catalogue ─▶ hybrid search (fuzzy + vector, RRF) ─▶ top candidates
-                                                     │
-                     LLM picks plausible candidates ─┘   (indices only)
-                                                     │
-              code: size filter, total → packs, case/unit/dozen maths
-                                                     │
-          one candidate left ─▶ order line     several or none ─▶ question for the shop owner
-                                                     │
-          guards: quantity confirmation, duplicate-message check, instructions in text ignored
-                                                     │
-          LangGraph: process → ask (interrupt) → apply answer → store ─▶ CSV for PortalPilot
-```
+
+The LLM never does arithmetic and cannot invent a product. Repeated messages are caught before this flow starts, and instructions hidden in a message are ignored and logged. The order waits in a LangGraph checkpoint until the question is answered.
 
 Details: [ARCHITECTURE.md](ARCHITECTURE.md) · [DECISIONS.md](DECISIONS.md) · [LIMITATIONS.md](LIMITATIONS.md) · [data/README.md](data/README.md)
 
 ## Quick start
+
+You need Git and Python 3.12.
+
+```bash
+git clone https://github.com/munzahmed07/orderslate.git
+cd orderslate
+```
 
 Settings come from a `.env` file in the folder you run commands from (copied from `.env.example`). Anything already set in the shell wins over the file.
 
