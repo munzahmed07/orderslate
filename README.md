@@ -89,7 +89,7 @@ Then, on any system:
 
 ```bash
 uvicorn api.main:create_app --factory --port 8200      # chat page at http://localhost:8200
-python -m pytest -q                                    # 38 tests (1 needs DATABASE_URL)
+python -m pytest -q                                    # 42 tests (1 needs DATABASE_URL)
 python -m evals.run                                    # retrieval + end-to-end eval vs baseline
 ```
 
