@@ -5,6 +5,7 @@ All data here is **synthetic**, written for this project. No real shop, customer
 | File | What | Size |
 | --- | --- | --- |
 | `catalog.csv` | A small FMCG distributor catalogue: SKU, name, brand, category, pack size and unit, case size, price, and pipe-separated aliases (Hindi/Hinglish names, common misspellings) | 49 SKUs |
+| `demo_catalog.csv` | The same 49 products plus 111 more, for the public demo only. No accuracy figure was measured on it. | 160 SKUs |
 | `messages.jsonl` | Shop-owner order messages in the style of WhatsApp: Hinglish, typos, "peti" for case, totals like "5 kg", missing sizes | 30 dev, 50 test, 10 adversarial |
 | `history.json` | Last order for a few customers, for "same as last time" | 3 customers |
 | `retrieval_queries.jsonl` | Search queries with the set of correct SKUs, for the retrieval eval | 50 |

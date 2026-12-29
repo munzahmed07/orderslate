@@ -51,7 +51,8 @@ summary{cursor:pointer;font-weight:600}li{margin:.25rem 0}a{color:var(--green)}
 <li><b>Simulated:</b> the shop, the {{ catalogue|length }}-product catalogue and the previous order are sample data. WhatsApp isn't connected, and no order is placed anywhere.</li>
 <li><b>AI or rules:</b> each result says whether {% if ai %}Gemini read it or the built-in rules did. Rules take over when the free AI allowance runs out or isn't available in your region.{% else %}an AI model or built-in rules read it. This copy is running on rules only.{% endif %}</li>
 </ul>
-<details><summary>See the catalogue</summary><div class="scroll"><table><tr><th>Product</th><th>Units per case (peti)</th></tr>
+<p class="soft">The accuracy figures on GitHub were measured on a smaller 49-product catalogue, not on this larger one.</p>
+<details id="catalogue"><summary>See the catalogue</summary><div class="scroll"><table><tr><th>Product</th><th>Units per case (peti)</th></tr>
 {% for i in catalogue %}<tr><td>{{ i.name }}</td><td>{{ i.case_size }}</td></tr>{% endfor %}</table></div></details>
 <p><a href="https://github.com/munzahmed07/orderslate">Code, tests and evaluation on GitHub</a></p>
 </section>
@@ -86,7 +87,7 @@ const choice = (label, opts) => {
 };
 function finished(card, r) {
   card.append(el("h2", {textContent: r.lines.length ? "Order ready" : "Nothing to order"}));
-  if (!r.lines.length) return card.append(el("p", {textContent: "Every line was skipped or removed."}));
+  if (!r.lines.length) return card.append(el("p", {textContent: "No products are left in this order. Try another message above."}));
   card.append(table(r.lines), el("details", {}, el("summary", {textContent: "The file a supplier system would get (CSV)"}),
     el("p", {className: "soft", textContent: "Loose units are rounded up to whole cases; the original request stays in the remarks."}), el("pre", {textContent: r.csv})));
 }
@@ -102,22 +103,36 @@ async function finish(card, body, button) {
     if (button) button.disabled = false;
   }
 }
+const missing = (q) => q.reason === "product not found in catalogue";
+function questionText(q) {
+  if (q.reason === "more than one product matches") return " could be more than one product. Which one did you mean?";
+  if (q.reason === "quantity missing") return ": how many would you like?";
+  return `: ${q.reason}. Which product, and how many?`;
+}
+function notStocked(q, hasOptions) {
+  const link = el("a", {href: "#catalogue", textContent: "See everything it stocks"});
+  link.onclick = () => { $("catalogue").open = true; };
+  return el("p", {}, "This sample shop doesn't stock ", el("b", {textContent: `“${q.mention}”`}), ". ", link,
+    hasOptions ? ", or pick one of the closest products it does have:" : ".");
+}
 function questions(card, r) {
   const rows = [];
-  const box = el("form", {className: "ask pending"}, el("h2", {textContent: "OrderSlate asks before it goes on"}));
+  const box = el("form", {className: "ask pending"}, el("h2", {textContent: r.questions.length && r.questions.every(missing) && !r.confirm_qty.length ? "Not in the catalogue" : "OrderSlate asks before it goes on"}));
   for (const q of r.questions) {
+    if (missing(q) && !q.options.length) { box.append(notStocked(q, false)); continue; }
     if (!q.options.length) {
       box.append(el("p", {textContent: q.mention === "(not an order)" ? "No products found in this message. What would you like to order?" : `“${q.mention}”: ${q.reason}.`}));
       continue;
     }
-    const sku = choice("Product", [["", "Choose a product…"], ...q.options.map((o) => [o.sku, o.name]), ["skip", "Skip this item"]]);
+    const opts = q.options.map((o) => [o.sku, o.name]);
+    const sku = choice("Product", missing(q) ? [["skip", "No thanks, leave it out"], ...opts] : [["", "Choose a product…"], ...opts, ["skip", "Skip this item"]]);
     sku.required = true;
-    if (q.options.length === 1) sku.value = q.options[0].sku;
+    if (q.options.length === 1 && !missing(q)) sku.value = q.options[0].sku;
     const qty = el("input", {type: "number", min: 1, max: 100000, value: q.qty, required: true, ariaLabel: "Quantity"});
     const u = choice("Case or unit", [["case", "cases"], ["unit", "units"]]);
     u.value = q.unit;
     rows.push({sku, qty, u});
-    box.append(el("p", {}, el("b", {textContent: `“${q.mention}”`}), `: ${q.reason}. Which one, and how many?`), el("div", {className: "row"}, sku, qty, u));
+    box.append(missing(q) ? notStocked(q, true) : el("p", {}, el("b", {textContent: `“${q.mention}”`}), questionText(q)), el("div", {className: "row"}, sku, qty, u));
   }
   let keep;
   if (r.confirm_qty.length) {
