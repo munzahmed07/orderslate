@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_PASSWORD: postgres, POSTGRES_DB: orderslate}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/orderslate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: python -m pytest -q
+      # Offline eval on every split (no API key, no cost), using the pgvector index.
+      - run: python -m evals.run --out evals/reports
+      - run: python -c "import json,glob; s=json.load(open(sorted(glob.glob('evals/reports/*/summary.json'))[-1])); t=s['e2e']['orderslate']['adversarial']; assert t['wrong_sku_rate']==0, t"
+      - uses: actions/upload-artifact@v4
+        with: {name: eval-report, path: "evals/reports/*/report.md"}
