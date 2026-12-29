@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 Unit = Literal["case", "unit"]
 
@@ -30,10 +30,21 @@ class Mention(BaseModel):
     item_text: str = Field(description="the product words only, e.g. 'parle g' or 'toor dal'")
     count: float | None = Field(default=None, description="how many, if a count was given")
     count_unit: Literal["case", "unit", "dozen"] | None = None
-    size_value: float | None = Field(default=None, description="pack size if stated, e.g. 250 for '250g'")
-    size_unit: Literal["g", "ml", "any"] | None = None
+    size_value: float | None = Field(default=None, description="pack size if stated, as written: 250 for '250g', 1 for '1 kg'")
+    size_unit: Literal["g", "kg", "ml", "l", "any"] | None = Field(
+        default=None, description="unit as written (litre/ltr = l); 'any' if no unit is written")
     total_value: float | None = Field(default=None, description="total weight/volume if ordered that way, e.g. 5 for '5 kg'")
-    total_unit: Literal["g", "ml"] | None = None
+    total_unit: Literal["g", "kg", "ml", "l"] | None = Field(default=None, description="unit as written")
+
+    @model_validator(mode="after")
+    def _to_base_units(self) -> Mention:
+        # The model copies units as written; code converts (kg -> g, l -> ml). Arithmetic stays in code.
+        for key in ("size", "total"):
+            unit, value = getattr(self, f"{key}_unit"), getattr(self, f"{key}_value")
+            if unit in ("kg", "l") and value is not None:
+                setattr(self, f"{key}_value", value * 1000)
+                setattr(self, f"{key}_unit", "g" if unit == "kg" else "ml")
+        return self
 
 
 class ExtractedOrder(BaseModel):

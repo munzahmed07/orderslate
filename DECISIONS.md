@@ -18,4 +18,6 @@
 
 **9. Gemini 3.5 Flash-Lite with minimal thinking.** Cheapest current Google model with structured output and a free tier ($0.30 / $2.50 per million tokens paid, checked 29 Dec 2026); `OS_THINKING_LEVEL=minimal` keeps output tokens down.
 
-**10. Offline provider.** Same reason as PortalPilot: every test and CI run is free and deterministic. Cost: offline numbers are not model numbers.
+**10. The model copies units as written; code converts.** The first real-model run asked for units like "1 kg" as 1 g and "1 ltr" as 1 ml, because the schema made the model convert to grams and millilitres. The schema now accepts g, kg, ml and l exactly as written, and a validator converts. This is decision 1 applied to units, found by the eval.
+
+**11. Offline provider.** Same reason as PortalPilot: every test and CI run is free and deterministic. Cost: offline numbers are not model numbers.

@@ -28,7 +28,7 @@ class HistoryProvider:
 
     def __init__(self, path: Path | None = None) -> None:
         p = path or DATA / "history.json"
-        self._seed: dict[str, list[dict]] = json.loads(p.read_text()) if p.exists() else {}
+        self._seed: dict[str, list[dict]] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
         self._live: dict[str, list[dict]] = {}
 
     def last_order(self, customer_id: str) -> list[dict]:

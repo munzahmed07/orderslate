@@ -35,9 +35,35 @@ Run on 29 Dec 2026, `offline` provider, in-memory index:
 
 The single test miss: "red label 250 aur taj mahal 250 dono 1-1 peti" ("1 case each of both"). The parser did not spread "1-1 peti" across both items, so it asked for Red Label's quantity. That is a safe failure (a question, not a wrong order). It is **not fixed**, to keep the test result honest.
 
+## Real model: Gemini 3.5 Flash-Lite
+
+Two runs on 29 Dec 2026, free tier, thinking level `minimal`, hashing embedder, in-memory index. Calls were paced to 12 a minute for the free tier, so the latency numbers (p50 about 11 s per message) are mostly waiting, not model time (single calls took about 1–5 s).
+
+| Metric (test split, 50 messages) | Run 1 | Run 2 (after unit fix) | Offline rules | Fuzzy baseline |
+| --- | --- | --- | --- | --- |
+| Exact match | 78% | 90% | 98% | 78% |
+| Line precision | 100% | 100% | 100% | 83% |
+| Line recall | 82% | 92% | 98% | 87% |
+| Wrong-SKU rate | 0% | 0% | 0% | 12% |
+| Asked when it should | 3/3 | 3/3 | 3/3 | 0/3 |
+| Unnecessary questions | 23% | 11% | 2% | 0% |
+| Model calls / cost at paid-tier prices | 116 / $0.034 | 116 / $0.034 | — | — |
+
+Reports: [run 1](docs/eval-history/2026-12-29-gemini-run1-before-unit-fix.md), [run 2](docs/eval-history/2026-12-29-gemini-run2-after-unit-fix.md). Dev and adversarial results are in the reports (run 2: dev 90%, adversarial 80% exact, 0% wrong-SKU on both).
+
+**Run 1 failures, by cause** (all splits, 23 messages): 10 were unit errors (the model turned "1 kg" into a 1 g pack and "1 ltr" into 1 ml, because the schema asked it to convert units); 10 were "which size?" questions for names sold in more than one size; 1 read "4 pack" as a size; 2 were extraction slips ("aur" read as a product; Harpic not matched).
+
+**The fix:** the schema now lets the model copy the unit as written (g, kg, ml, l) and a validator converts it; a bare number with no unit is also tried as kg or litres. The offline results did not change.
+
+**Run 2 failures:** 9 of the 10 are "which size?" questions: plain "maggi" (70 g or 280 g), "surf", "vim", "lays", and "tata salt" once. The labels assume the everyday pack; the model asks instead. Whether that is a model error or a labelling choice is debatable, and with a real shop owner the answer is cheap. The tenth is "maggi 4 pack 1 peti", where the model read "4" as a size.
+
+**Not done on purpose:** I did not tell the model that a plain name means the smallest pack, because that would be tuning the prompt to my own labels. A shop's order history is the better signal for this.
+
 ## What these numbers do and do not show
 
-- **Offline provider.** Extraction and the plausibility decision were made by rules, not a model. "LLM calls" in the report (77 / 116 / 17) count calls answered by the offline stand-in, at $0.
+- **Offline provider.** Extraction and the plausibility decision were made by rules, not a model. "LLM calls" in the offline report (77 / 116 / 17) count calls answered by the offline stand-in, at $0.
+- **Run 2 is not a clean held-out result either.** The unit fix came from reading run 1's failures on all splits, test included. The change is general (unit handling) and was not tuned to particular messages, but the number is still optimistic.
+- **Free-tier transients.** Both runs hit a few 429 (rate limit) and 503 (busy) responses (13 in run 2), all retried successfully.
 - **The test split is not clean.** While fixing the offline parser I looked at its output on all 90 messages, including test. From that point the rule was: tune only on dev. The test and adversarial numbers are therefore optimistic.
 - **Synthetic labels, one author, no independent review.** See data/README.md.
 - **Small.** 50 test messages; one message is 2 percentage points.
