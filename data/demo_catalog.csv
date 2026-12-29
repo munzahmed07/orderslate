@@ -1,0 +1,161 @@
+sku,name,brand,category,pack_qty,pack_unit,case_size,price_inr,aliases
+PRLG-100,Parle-G Glucose Biscuit 100g,Parle,biscuits,100,g,48,10,parle g|parleg|parle-g|parle ji|glucose biscuit|chhota parle g
+PRLG-250,Parle-G Glucose Biscuit 250g,Parle,biscuits,250,g,24,25,parle g|parleg|parle-g|parle ji|glucose biscuit
+PRLG-800,Parle-G Glucose Biscuit 800g Family Pack,Parle,biscuits,800,g,12,80,parle g|parleg|parle-g|bada parle g|parle g family pack
+GDDY-100,Britannia Good Day Cashew 100g,Britannia,biscuits,100,g,48,30,good day|goodday|gud day|good day kaju
+MARIE-250,Britannia Marie Gold 250g,Britannia,biscuits,250,g,24,40,marie|marie gold|mari gold
+HIDE-100,Parle Hide & Seek 100g,Parle,biscuits,100,g,48,30,hide and seek|hide n seek|hide & seek
+KURK-90,Kurkure Masala Munch 90g,PepsiCo,snacks,90,g,30,20,kurkure|kurkure masala
+LAYS-52,Lay's Classic Salted 52g,PepsiCo,snacks,52,g,40,20,lays|lays yellow|lays salted|lays classic
+LAYSMM-52,Lay's India's Magic Masala 52g,PepsiCo,snacks,52,g,40,20,lays blue|lays magic masala|magic masala chips
+BHUJ-400,Haldiram's Aloo Bhujia 400g,Haldiram's,snacks,400,g,20,100,bhujia|aloo bhujia|haldiram bhujia|haldiram
+MAGGI-70,Maggi 2-Minute Masala Noodles 70g,Nestle,noodles,70,g,96,14,maggi|maggie|megi|maggi masala
+MAGGI-280,Maggi Masala Noodles 280g (4-pack),Nestle,noodles,280,g,24,56,maggi 4 pack|maggi family pack|maggi bada
+YIPPEE-70,Sunfeast YiPPee Magic Masala Noodles 70g,ITC,noodles,70,g,96,15,yippee|yipee|yippie
+TSALT-1,Tata Salt 1kg,Tata,staples,1000,g,25,28,tata salt|tata namak|namak|salt
+TSALTL-1,Tata Salt Lite 1kg,Tata,staples,1000,g,20,45,tata salt lite|salt lite|low sodium salt
+TOOR-1,Tata Sampann Toor Dal 1kg,Tata,staples,1000,g,10,180,toor dal|tur dal|tuvar dal|arhar dal|arhar
+TOOR-500,Tata Sampann Toor Dal 500g,Tata,staples,500,g,20,95,toor dal|tur dal|tuvar dal|arhar dal|arhar
+MOONG-1,Tata Sampann Moong Dal 1kg,Tata,staples,1000,g,10,170,moong dal|mung dal|moong
+CHANA-1,Tata Sampann Chana Dal 1kg,Tata,staples,1000,g,10,120,chana dal|chane ki dal|chana
+RAJMA-1,Tata Sampann Rajma 1kg,Tata,staples,1000,g,10,190,rajma|kidney beans
+ATTA-5,Aashirvaad Whole Wheat Atta 5kg,ITC,staples,5000,g,4,270,aashirvaad atta|ashirvad atta|aashirwad|atta|gehu ka atta
+ATTA-10,Aashirvaad Whole Wheat Atta 10kg,ITC,staples,10000,g,2,520,aashirvaad atta|ashirvad atta|aashirwad|atta|gehu ka atta
+RICESM-25,Sona Masoori Rice 25kg Bag,Local,staples,25000,g,1,1500,sona masoori|sona masuri|sona rice|sona masoori chawal
+BASMATI-1,India Gate Basmati Rice Classic 1kg,KRBL,staples,1000,g,20,210,basmati|india gate|basmati chawal|india gate basmati
+SUGAR-1,Sugar 1kg Packet,Local,staples,1000,g,30,48,sugar|cheeni|chini|shakkar
+SUGAR-5,Sugar 5kg Packet,Local,staples,5000,g,5,235,sugar|cheeni|chini|shakkar
+FORT-1,Fortune Sunflower Oil 1L Pouch,Adani Wilmar,oil,1000,ml,12,150,fortune oil|fortune|fortune sunflower|sunflower oil|refined oil
+FORT-5,Fortune Sunflower Oil 5L Jar,Adani Wilmar,oil,5000,ml,4,720,fortune oil|fortune|fortune sunflower|sunflower oil|fortune jar
+DHARA-1,Dhara Kachi Ghani Mustard Oil 1L,Mother Dairy,oil,1000,ml,12,175,dhara|mustard oil|sarson tel|sarson ka tel|kachi ghani
+GHEE-1,Amul Pure Ghee 1L Tin,Amul,dairy,1000,ml,12,620,amul ghee|ghee|desi ghee
+BUTTER-100,Amul Butter 100g,Amul,dairy,100,g,50,58,amul butter|butter|makhan|makkhan
+TEARL-250,Brooke Bond Red Label Tea 250g,HUL,beverages,250,g,40,140,red label|redlabel|red label chai|brooke bond
+TEATAJ-250,Taj Mahal Tea 250g,HUL,beverages,250,g,40,190,taj mahal|taj tea|taj mahal chai
+TEATT-500,Tata Tea Premium 500g,Tata,beverages,500,g,24,260,tata tea|tata chai|tata tea premium
+BRU-50,Bru Instant Coffee 50g,HUL,beverages,50,g,48,110,bru|bru coffee|bru instant
+COKE-750,Coca-Cola 750ml,Coca-Cola,beverages,750,ml,24,40,coke|coca cola|cocacola
+THUMS-750,Thums Up 750ml,Coca-Cola,beverages,750,ml,24,40,thums up|thumbs up|thumsup|thums
+FROOTI-200,Frooti Mango Drink 200ml,Parle Agro,beverages,200,ml,40,15,frooti|fruity|mango drink
+SURF-1,Surf Excel Easy Wash 1kg,HUL,home care,1000,g,20,140,surf|surf excel|surf easy wash
+SURFM-1,Surf Excel Matic Top Load 1kg,HUL,home care,1000,g,12,250,surf matic|surf excel matic|matic
+VIMBAR-200,Vim Dishwash Bar 200g,HUL,home care,200,g,72,20,vim|vim bar|vim sabun
+VIMGEL-500,Vim Dishwash Gel 500ml,HUL,home care,500,ml,24,115,vim gel|vim liquid
+HARPIC-500,Harpic Toilet Cleaner 500ml,Reckitt,home care,500,ml,24,105,harpic
+LIFEB-100,Lifebuoy Total Soap 100g,HUL,personal care,100,g,72,30,lifebuoy|lifeboy|lifebuoy sabun|laal sabun
+LUX-100,Lux Soap 100g,HUL,personal care,100,g,72,35,lux|lux sabun
+DETTOL-125,Dettol Original Soap 125g,Reckitt,personal care,125,g,48,55,dettol|dettol sabun|dettol soap
+COLG-200,Colgate Strong Teeth Toothpaste 200g,Colgate,personal care,200,g,36,110,colgate|colget|colgate paste
+PEPS-150,Pepsodent Germicheck Toothpaste 150g,HUL,personal care,150,g,48,95,pepsodent|pepsodant
+CLINIC-175,Clinic Plus Shampoo 175ml,HUL,personal care,175,ml,48,120,clinic plus|clinic plus shampoo|shampoo
+TANDOORI-100,Everest Tandoori Chicken Masala 100g,Everest,spices,100,g,60,80,tandoori chicken masala|tandoori chicken powder|tandoori masala|tanduri masala|tandoori powder
+CHKNM-100,Everest Chicken Masala 100g,Everest,spices,100,g,60,78,chicken masala|chicken powder|murgh masala
+MEATM-100,Everest Meat Masala 100g,Everest,spices,100,g,60,80,meat masala|mutton masala
+GARAM-100,Everest Garam Masala 100g,Everest,spices,100,g,60,90,garam masala|garam masla
+KKING-100,Everest Kitchen King Masala 100g,Everest,spices,100,g,60,85,kitchen king|kitchen king masala
+SAMBHAR-100,Everest Sambhar Masala 100g,Everest,spices,100,g,60,75,sambar masala|sambhar masala|sambar powder
+HALDI-200,Everest Turmeric Powder 200g,Everest,spices,200,g,50,62,haldi|turmeric|haldi powder
+MIRCHI-200,Everest Tikhalal Red Chilli Powder 200g,Everest,spices,200,g,50,110,lal mirch|mirchi powder|red chilli powder|chilli powder|mirch powder
+DHANIA-200,Everest Coriander Powder 200g,Everest,spices,200,g,50,70,dhania|dhaniya powder|coriander powder|dhania powder
+CHOLEM-100,MDH Chana Masala 100g,MDH,spices,100,g,60,82,chana masala|chole masala
+CHAATM-100,MDH Chunky Chat Masala 100g,MDH,spices,100,g,60,78,chaat masala|chat masala
+PAVBH-100,MDH Pav Bhaji Masala 100g,MDH,spices,100,g,60,80,pav bhaji masala|pao bhaji masala
+RAJMAM-100,MDH Rajma Masala 100g,MDH,spices,100,g,60,80,rajma masala
+BIRYANI-50,Shan Biryani Masala 50g,Shan,spices,50,g,72,75,biryani masala|biriyani masala
+JEERA-200,Cumin Seeds (Jeera) 200g Packet,Local,spices,200,g,50,95,jeera|cumin|zeera|jeera sabut
+RAI-200,Mustard Seeds (Rai) 200g Packet,Local,spices,200,g,50,35,rai|sarson dana|mustard seeds
+KMIRCH-100,Black Pepper (Kali Mirch) 100g Packet,Local,spices,100,g,60,110,kali mirch|black pepper|kaali mirch
+ELAICHI-50,Green Cardamom (Elaichi) 50g Packet,Local,spices,50,g,60,190,elaichi|cardamom|ilaychi
+HING-50,Catch Asafoetida (Hing) 50g,Catch,spices,50,g,72,95,hing|asafoetida
+KMETHI-25,Kasuri Methi 25g Packet,MDH,spices,25,g,100,30,kasuri methi|kasoori methi
+MASOOR-1,Tata Sampann Masoor Dal 1kg,Tata,staples,1000,g,10,125,masoor dal|masur dal|masoor
+URAD-1,Tata Sampann Urad Dal 1kg,Tata,staples,1000,g,10,165,urad dal|udad dal|urad
+KABULI-1,Kabuli Chana 1kg Packet,Local,staples,1000,g,10,150,kabuli chana|chole|chhole|white chana
+KALACH-1,Kala Chana 1kg Packet,Local,staples,1000,g,10,95,kala chana|black chana
+POHA-1,Poha 1kg Packet,Local,staples,1000,g,20,60,poha|chivda|flattened rice
+SOOJI-1,Sooji (Rava) 1kg Packet,Local,staples,1000,g,20,50,sooji|suji|rava|semolina
+MAIDA-1,Maida 1kg Packet,Local,staples,1000,g,20,45,maida|refined flour
+BESAN-1,Besan 1kg Packet,Fortune,staples,1000,g,20,110,besan|gram flour
+SABU-500,Sabudana 500g Packet,Local,staples,500,g,40,55,sabudana|sago|sabu dana
+GUD-1,Jaggery (Gud) 1kg Packet,Local,staples,1000,g,20,75,gud|gur|jaggery
+MOONGF-1,Peanuts (Moongfali) 1kg Packet,Local,staples,1000,g,20,150,moongfali|mungfali|peanuts|peanut|singdana
+SEVAI-400,Bambino Roasted Vermicelli 400g,Bambino,staples,400,g,30,50,sevai|seviyan|vermicelli|semiya
+SOYA-200,Nutrela Soya Chunks 200g,Nutrela,staples,200,g,40,50,soya chunks|soya bari|soyabean chunks|nutrela|soya badi
+OATS-500,Saffola Classic Oats 500g,Saffola,breakfast,500,g,24,110,oats|saffola oats
+CORNF-475,Kellogg's Corn Flakes 475g,Kellogg's,breakfast,475,g,16,195,corn flakes|cornflakes|kelloggs
+CHOCOS-375,Kellogg's Chocos 375g,Kellogg's,breakfast,375,g,16,190,chocos|kelloggs chocos
+SAFFOLA-1,Saffola Gold Oil 1L Pouch,Marico,oil,1000,ml,12,190,saffola gold|saffola oil|saffola tel
+SOYOIL-1,Fortune Refined Soyabean Oil 1L Pouch,Adani Wilmar,oil,1000,ml,12,140,soyabean oil|soya oil|soyabean tel|fortune soyabean
+GNUT-1,Freedom Groundnut Oil 1L Pouch,Freedom,oil,1000,ml,12,185,groundnut oil|moongfali tel|peanut oil
+DALDA-1,Dalda Vanaspati 1L Pouch,Bunge,oil,1000,ml,12,130,dalda|vanaspati|dalda ghee
+MILK-1,Amul Taaza Toned Milk 1L,Amul,dairy,1000,ml,12,72,amul taaza|doodh|milk|amul milk|tetra pack milk
+CHEESE-200,Amul Cheese Slices 200g,Amul,dairy,200,g,40,145,cheese slice|cheese slices|amul cheese
+PANEER-200,Amul Fresh Paneer 200g,Amul,dairy,200,g,40,95,paneer|panir|amul paneer
+DAHI-400,Amul Masti Dahi 400g,Amul,dairy,400,g,24,35,dahi|curd|amul dahi|masti dahi
+MILKMAID-400,Nestle Milkmaid 400g Tin,Nestle,dairy,400,g,24,150,milkmaid|condensed milk|milk maid
+EVERYDAY-400,Everyday Dairy Whitener 400g,Nestle,dairy,400,g,24,210,everyday|milk powder|doodh powder|dairy whitener
+BOURBON-100,Britannia Bourbon 100g,Britannia,biscuits,100,g,48,30,bourbon|borbon|bourbon biscuit
+OREO-120,Oreo Vanilla Creme 120g,Mondelez,biscuits,120,g,60,35,oreo|oreo biscuit
+MONACO-200,Parle Monaco Salted 200g,Parle,biscuits,200,g,40,35,monaco|monaco biscuit
+KRACK-200,Parle Krackjack 200g,Parle,biscuits,200,g,40,35,krackjack|krack jack
+NUTRI-250,Britannia NutriChoice Digestive 250g,Britannia,biscuits,250,g,30,60,nutrichoice|nutri choice|digestive biscuit
+DARKF-75,Sunfeast Dark Fantasy Choco Fills 75g,ITC,biscuits,75,g,60,40,dark fantasy|choco fills
+RUSK-200,Britannia Toastea Rusk 200g,Britannia,biscuits,200,g,30,45,rusk|toast|toastea|papay
+FIFTY-120,Britannia 50-50 Maska Chaska 120g,Britannia,biscuits,120,g,48,30,fifty fifty|maska chaska|britannia 50-50
+MADANG-72,Bingo Mad Angles Achaari Masti 72g,ITC,snacks,72,g,40,20,mad angles|bingo|bingo mad angles
+UNCLE-50,Uncle Chipps Spicy Treat 50g,PepsiCo,snacks,50,g,40,20,uncle chips|uncle chipps
+MOONGN-200,Haldiram's Moong Dal Namkeen 200g,Haldiram's,snacks,200,g,40,55,moong dal namkeen|haldiram moong dal
+NAVR-400,Haldiram's Navratan Mixture 400g,Haldiram's,snacks,400,g,20,105,navratan|navratan mixture|mixture namkeen
+POPC-70,Act II Butter Popcorn 70g,Act II,snacks,70,g,50,30,popcorn|act 2 popcorn|act ii
+PAPAD-200,Lijjat Urad Papad 200g,Lijjat,snacks,200,g,50,75,papad|lijjat papad|papadum
+CDM-24,Cadbury Dairy Milk 24g,Mondelez,chocolate,24,g,56,20,dairy milk|cadbury|cadbury dairy milk|dairymilk
+KITKAT-38,Nestle KitKat 38g,Nestle,chocolate,38,g,28,30,kitkat|kit kat
+FIVEST-40,Cadbury 5 Star 40g,Mondelez,chocolate,40,g,40,20,five star|5 star|5star
+GEMS-18,Cadbury Gems 18g,Mondelez,chocolate,18,g,48,10,gems|cadbury gems
+PULSE-400,Pulse Kachcha Aam Candy 400g Jar,DS Group,chocolate,400,g,12,180,pulse|pulse candy|pulse toffee
+CENTERF-330,Center Fresh Mint Gum 330g Jar,Perfetti,chocolate,330,g,12,170,center fresh|centre fresh|chewing gum
+PEPSI-750,Pepsi 750ml,PepsiCo,beverages,750,ml,24,40,pepsi|pepsi bottle
+SPRITE-750,Sprite 750ml,Coca-Cola,beverages,750,ml,24,40,sprite|sprite bottle
+FANTA-750,Fanta Orange 750ml,Coca-Cola,beverages,750,ml,24,40,fanta|fanta orange
+LIMCA-750,Limca 750ml,Coca-Cola,beverages,750,ml,24,40,limca
+MAAZA-600,Maaza Mango 600ml,Coca-Cola,beverages,600,ml,24,42,maaza|maza|maaza mango
+REAL-1,Real Mixed Fruit Juice 1L,Dabur,beverages,1000,ml,12,125,real juice|mixed fruit juice|fruit juice
+BISLERI-1,Bisleri Water 1L,Bisleri,beverages,1000,ml,12,20,bisleri|water bottle|pani bottle|mineral water
+REDBULL-250,Red Bull Energy Drink 250ml,Red Bull,beverages,250,ml,24,125,red bull|redbull|energy drink
+ROOHAFZA-750,Rooh Afza 750ml,Hamdard,beverages,750,ml,12,165,rooh afza|roohafza|sharbat
+TANG-500,Tang Orange 500g,Mondelez,beverages,500,g,24,150,tang|tang orange
+NESC-50,Nescafe Classic Coffee 50g,Nestle,beverages,50,g,48,190,nescafe|nescafe coffee|nes cafe
+WAGHB-500,Wagh Bakri Tea 500g,Wagh Bakri,beverages,500,g,24,280,wagh bakri|waghbakri chai
+BOURN-500,Bournvita 500g Jar,Mondelez,beverages,500,g,24,250,bournvita|bornvita|boarnvita
+HORL-500,Horlicks Classic Malt 500g Jar,HUL,beverages,500,g,24,270,horlicks|horlics
+BOOST-500,Boost 500g Jar,HUL,beverages,500,g,24,290,boost|boost powder
+KETCH-900,Kissan Fresh Tomato Ketchup 900g,HUL,sauces,900,g,12,130,ketchup|tomato ketchup|tomato sauce|kissan ketchup|kissan sauce
+JAM-500,Kissan Mixed Fruit Jam 500g,HUL,sauces,500,g,24,165,jam|kissan jam|mixed fruit jam
+SOYS-200,Ching's Dark Soy Sauce 200g,Ching's,sauces,200,g,36,55,soy sauce|soya sauce|chings soya sauce
+SCHEZ-250,Ching's Schezwan Chutney 250g,Ching's,sauces,250,g,36,95,schezwan chutney|schezwan sauce|sezwan chutney
+MAYO-250,Funfoods Veg Mayonnaise 250g,Dr. Oetker,sauces,250,g,36,85,mayonnaise|mayo|veg mayo
+ACHAR-300,Mother's Recipe Mango Pickle 300g,Mother's Recipe,sauces,300,g,24,95,achar|aam ka achar|mango pickle|pickle|achaar
+SOUP-53,Knorr Classic Tomato Soup 53g,HUL,sauces,53,g,48,60,tomato soup|knorr soup|soup packet
+TIDE-1,Tide Plus Detergent Powder 1kg,P&G,home care,1000,g,20,125,tide|tide powder|tide surf
+ARIEL-1,Ariel Matic Top Load 1kg,P&G,home care,1000,g,12,260,ariel|ariel matic|arial powder
+WHEEL-1,Wheel Active Detergent Powder 1kg,HUL,home care,1000,g,20,72,wheel|wheel powder|active wheel
+RIN-250,Rin Detergent Bar 250g,HUL,home care,250,g,48,22,rin|rin bar|rin sabun
+COMFORT-860,Comfort Fabric Conditioner 860ml,HUL,home care,860,ml,12,235,comfort|fabric conditioner
+LIZOL-500,Lizol Floor Cleaner Citrus 500ml,Reckitt,home care,500,ml,24,115,lizol|floor cleaner|phenyl
+COLIN-500,Colin Glass Cleaner 500ml,Reckitt,home care,500,ml,24,105,colin|glass cleaner
+GOODK-45,Good Knight Gold Flash Refill 45ml,Godrej,home care,45,ml,72,85,good knight|goodnight refill|mosquito refill|machhar refill
+HIT-400,HIT Flying Insect Spray 400ml,Godrej,home care,400,ml,24,210,hit spray|mosquito spray|machhar spray|kala hit
+AGAR-100,Cycle Three-in-One Agarbatti 100g,Cycle,home care,100,g,72,60,agarbatti|agarbati|incense sticks|cycle agarbatti
+SANTOOR-100,Santoor Sandal Soap 100g,Wipro,personal care,100,g,72,38,santoor|santoor soap|santur sabun
+PEARS-100,Pears Pure & Gentle Soap 100g,HUL,personal care,100,g,72,60,pears|pears soap
+DOVE-100,Dove Cream Bar 100g,HUL,personal care,100,g,48,65,dove|dove soap|dove sabun
+HNS-180,Head & Shoulders Shampoo 180ml,P&G,personal care,180,ml,36,190,head and shoulders|head n shoulders|head & shoulders
+SUNSILK-180,Sunsilk Black Shine Shampoo 180ml,HUL,personal care,180,ml,36,150,sunsilk|sunsilk shampoo|sun silk
+PARA-250,Parachute Coconut Oil 250ml,Marico,personal care,250,ml,40,120,parachute|coconut oil|nariyal tel|nariyal ka tel
+AMLA-180,Dabur Amla Hair Oil 180ml,Dabur,personal care,180,ml,48,105,dabur amla|amla oil|amla tel
+CLOSEUP-150,Closeup Red Hot Toothpaste 150g,HUL,personal care,150,g,48,105,closeup|close up|closeup toothpaste
+DABURR-200,Dabur Red Toothpaste 200g,Dabur,personal care,200,g,36,125,dabur red|dabur red toothpaste
+BRUSH-20,Colgate ZigZag Toothbrush 20g,Colgate,personal care,20,g,72,30,toothbrush|tooth brush|colgate brush|daant ka brush
+VASE-200,Vaseline Body Lotion 200ml,HUL,personal care,200,ml,36,190,vaseline|body lotion|vaseline lotion
+PONDS-100,Pond's Dreamflower Talc 100g,HUL,personal care,100,g,72,105,ponds|ponds powder|talcum powder
+DETLIQ-250,Dettol Antiseptic Liquid 250ml,Reckitt,personal care,250,ml,40,145,dettol liquid|dettol antiseptic
