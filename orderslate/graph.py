@@ -46,6 +46,20 @@ def question_text(draft: OrderDraft, items: dict) -> str:
     return " ".join(parts)
 
 
+def apply_answer(lines: list[OrderLine], confirm: list[str], ans: dict[str, Any], items: dict) -> list[OrderLine]:
+    """Merge a person's answer into the order lines. Answers are validated like any other input."""
+    if ans.get("confirm_qty") is False:
+        lines = [ln for ln in lines if ln.sku not in confirm]
+    out = list(lines)
+    for extra in ans.get("add_lines", []):
+        sku, qty = extra.get("sku"), int(extra.get("qty", 0))
+        if sku not in items or qty <= 0:
+            continue
+        out.append(OrderLine(sku=sku, qty=qty, unit="case" if extra.get("unit") == "case" else "unit",
+                             name=items[sku].name, mention="clarified"))
+    return out
+
+
 def build_graph(slate: OrderSlate, store: OrderStore, checkpointer):
     items = slate.search.items
 
@@ -69,19 +83,8 @@ def build_graph(slate: OrderSlate, store: OrderStore, checkpointer):
         ans = state.get("answer") or {}
         if ans.get("cancel"):
             return {"status": "cancelled", "lines": []}
-        lines = [OrderLine(**x) for x in state["lines"]]
-        if ans.get("confirm_qty") is False:
-            confirm = set(OrderDraft.model_validate(state["draft"]).confirm_qty)
-            lines = [ln for ln in lines if ln.sku not in confirm]
-        for extra in ans.get("add_lines", []):
-            sku = extra.get("sku")
-            if sku not in items:  # answers are validated like any other input
-                continue
-            qty = int(extra.get("qty", 0))
-            if qty <= 0:
-                continue
-            lines.append(OrderLine(sku=sku, qty=qty, unit="case" if extra.get("unit") == "case" else "unit",
-                                   name=items[sku].name, mention="clarified"))
+        confirm = OrderDraft.model_validate(state["draft"]).confirm_qty
+        lines = apply_answer([OrderLine(**x) for x in state["lines"]], confirm, ans, items)
         return {"lines": [ln.model_dump() for ln in lines]}
 
     def store_node(state: MsgState) -> MsgState:
