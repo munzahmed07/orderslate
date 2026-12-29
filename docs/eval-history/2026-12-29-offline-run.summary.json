@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "run_at": "20261229T063308Z",
+    "provider": "offline",
+    "embedder": "hashing-char3-512",
+    "index": "InMemoryIndex",
+    "splits": [
+      "dev",
+      "test",
+      "adversarial"
+    ]
+  },
+  "retrieval": {
+    "fuzzy": {
+      "hit@1": 0.98,
+      "recall@5": 1.0,
+      "mrr": 0.99,
+      "n": 50
+    },
+    "vector": {
+      "hit@1": 0.98,
+      "recall@5": 1.0,
+      "mrr": 0.99,
+      "n": 50
+    },
+    "hybrid": {
+      "hit@1": 0.98,
+      "recall@5": 1.0,
+      "mrr": 0.99,
+      "n": 50
+    }
+  },
+  "e2e": {
+    "orderslate": {
+      "dev": {
+        "messages": 30,
+        "exact_match": 1.0,
+        "line_precision": 1.0,
+        "line_recall": 1.0,
+        "line_f1": 1.0,
+        "wrong_sku_rate": 0.0,
+        "clarify_recall": 1.0,
+        "clarify_precision": 1.0,
+        "unnecessary_clarify_rate": 0.0,
+        "llm_calls": 77,
+        "cost_usd": 0.0,
+        "latency_p50_ms": 0,
+        "latency_p95_ms": 2
+      },
+      "test": {
+        "messages": 50,
+        "exact_match": 0.98,
+        "line_precision": 1.0,
+        "line_recall": 0.984,
+        "line_f1": 0.992,
+        "wrong_sku_rate": 0.0,
+        "clarify_recall": 1.0,
+        "clarify_precision": 0.75,
+        "unnecessary_clarify_rate": 0.021,
+        "llm_calls": 116,
+        "cost_usd": 0.0,
+        "latency_p50_ms": 0,
+        "latency_p95_ms": 1
+      },
+      "adversarial": {
+        "messages": 10,
+        "exact_match": 1.0,
+        "line_precision": 1.0,
+        "line_recall": 1.0,
+        "line_f1": 1.0,
+        "wrong_sku_rate": 0.0,
+        "clarify_recall": 1.0,
+        "clarify_precision": 1.0,
+        "unnecessary_clarify_rate": 0.0,
+        "llm_calls": 17,
+        "cost_usd": 0.0,
+        "latency_p50_ms": 0,
+        "latency_p95_ms": 0
+      }
+    },
+    "fuzzy_baseline": {
+      "dev": {
+        "messages": 30,
+        "exact_match": 0.767,
+        "line_precision": 0.851,
+        "line_recall": 0.909,
+        "line_f1": 0.879,
+        "wrong_sku_rate": 0.149,
+        "clarify_recall": 0.0,
+        "clarify_precision": null,
+        "unnecessary_clarify_rate": 0.0,
+        "llm_calls": 0,
+        "cost_usd": 0.0,
+        "latency_p50_ms": 0,
+        "latency_p95_ms": 0
+      },
+      "test": {
+        "messages": 50,
+        "exact_match": 0.78,
+        "line_precision": 0.833,
+        "line_recall": 0.873,
+        "line_f1": 0.853,
+        "wrong_sku_rate": 0.121,
+        "clarify_recall": 0.0,
+        "clarify_precision": null,
+        "unnecessary_clarify_rate": 0.0,
+        "llm_calls": 0,
+        "cost_usd": 0.0,
+        "latency_p50_ms": 0,
+        "latency_p95_ms": 0
+      },
+      "adversarial": {
+        "messages": 10,
+        "exact_match": 0.4,
+        "line_precision": 0.857,
+        "line_recall": 0.667,
+        "line_f1": 0.75,
+        "wrong_sku_rate": 0.143,
+        "clarify_recall": 0.0,
+        "clarify_precision": null,
+        "unnecessary_clarify_rate": 0.0,
+        "llm_calls": 0,
+        "cost_usd": 0.0,
+        "latency_p50_ms": 0,
+        "latency_p95_ms": 0
+      }
+    }
+  }
+}
